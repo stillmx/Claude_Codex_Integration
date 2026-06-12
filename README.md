@@ -83,6 +83,24 @@ Claude builds and prepares an audit.
 Codex audits and reports findings.
 The user decides what to approve, fix, or ignore.
 
+## Platform support
+
+Claude_Codex_Integration is designed to work on Windows, macOS and Linux.
+
+Current installer support:
+
+* Windows: PowerShell and BAT scripts.
+* macOS/Linux: Bash scripts.
+
+Python is not required.
+
+Current validation status:
+
+* Windows: tested in a real workflow with VS Code, Claude and Codex.
+* macOS/Linux: installer support is included through Bash scripts, but it should be validated in real environments before considering it fully production-tested.
+
+Claude_Codex_Integration should be described as cross-platform by design, not guaranteed on every operating system without validation.
+
 ## Typical workflow
 
 ### 1. Install globally once
