@@ -1,4 +1,6 @@
-# Claude_Codex_Integration v2.9 — Still
+# Claude_Codex_Integration v2.9 beta
+
+**Activation phrase:** `Still`
 
 **Claude_Codex_Integration** is a workflow for creating AI-assisted projects with less risk, more review, and better traceability.
 
@@ -15,6 +17,12 @@ Still configures the project so the workflow works correctly.
 Download the latest beta release:
 
 https://github.com/stillmx/Claude_Codex_Integration/releases
+
+## Demo
+
+See the full demo:
+
+[Dog Food Landing Page Demo](docs/DEMO_DOG_FOOD_LANDING.md)
 
 ## What problem does it solve?
 
@@ -63,14 +71,48 @@ Install Claude_Codex_Integration when you want a more professional AI developmen
 - If Codex returns `PASS`, the task is considered complete.
 - Every step leaves traceable files inside `.still/`.
 
+## Safety model
+
+Claude_Codex_Integration uses an Assisted Handoff model.
+
+It does not run Codex automatically in the background.
+It does not approve changes automatically.
+It does not replace human review.
+
+Claude builds and prepares an audit.
+Codex audits and reports findings.
+The user decides what to approve, fix, or ignore.
+
 ## Typical workflow
 
 ### 1. Install globally once
 
-Open the extracted package folder and ask Claude/Codex:
+You can install `Claude_Codex_Integration` globally from GitHub or from a downloaded/extracted package.
+
+#### Option A: Install from GitHub
+
+Ask Claude or Codex:
 
 ```text
-Instala Claude_Codex_Integration / Still globalmente desde esta carpeta. No uses Python.
+Instala Claude_Codex_Integration / Still globalmente desde este repositorio:
+
+https://github.com/stillmx/Claude_Codex_Integration
+
+No uses Python.
+En Windows usa install-global.ps1 o install-global.bat.
+Despues verifica que la version instalada sea la ultima.
+```
+
+#### Option B: Install from a local extracted package
+
+Open the extracted package folder and ask Claude or Codex:
+
+```text
+Instala Claude_Codex_Integration / Still globalmente desde esta carpeta.
+
+No uses Python.
+En Windows usa install-global.ps1 o install-global.bat.
+Despues verifica que la version instalada sea la ultima.
 ```
 
 Expected global closing message:
@@ -176,13 +218,17 @@ bash scripts/check-still.sh
 
 Created and directed by:
 
-**Ingeniero Informatico: STELMASZECK BORJAS**
+**STELMASZECK BORJAS**  
+Ingeniero Informático  
+GitHub: [@stillmx](https://github.com/stillmx)
 
-Project concept: Claude_Codex_Integration
-Activation command: Still
-
-See `docs/CREDITS.md` for full attribution.
+Project: `Claude_Codex_Integration`  
+Activation phrase: `Still`
 
 ## License
 
-No open-source license has been selected yet. Until a license is added, all rights are reserved by the author. See `LICENSE_PENDING.md`.
+This project is released under the MIT License.
+
+Copyright (c) 2026 STELMASZECK BORJAS
+
+See [LICENSE](LICENSE).
