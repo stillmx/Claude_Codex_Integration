@@ -1,0 +1,10 @@
+Revisa .still/CODEX_REPORT.md.
+
+Si Codex marcó NEEDS_FIX:
+- corrige solo lo necesario;
+- no rehagas todo el proyecto;
+- deja preparada una nueva auditoría para Codex en .still/AUDIT_QUEUE.md.
+
+Si Codex marcó PASS:
+- no hagas cambios;
+- confirma que la tarea está finalizada.

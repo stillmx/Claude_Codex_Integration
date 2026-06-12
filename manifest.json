@@ -1,0 +1,32 @@
+{
+  "name": "Claude_Codex_Integration",
+  "brand": "Still",
+  "version": "2.9.0",
+  "mode": "Assisted Handoff + Handoff Guard + User-Visible Codex Audit Summary + Strict Setup/Audit Separation + Status-Aware Audit Completion + Clean Global Setup Message",
+  "description": "Global + project-level coordination layer for Claude and Codex. Global installation makes Still recognizable; project activation installs the project protocol. Claude builds, Codex audits, and Still enforces assisted handoff without Auto Audit.",
+  "requires_python": false,
+  "default_workflow": [
+    "Install Still globally once",
+    "Open any target project",
+    "Say: Still, configura este proyecto",
+    "Use Claude normally to build",
+    "Claude creates .still/AUDIT_QUEUE.md and tells the user to open Codex",
+    "Open Codex and say: Revisa este proyecto",
+    "Codex writes .still/CODEX_REPORT.md, .still/CODEX_USER_SUMMARY.md and .still/LAST_RESULT.md",
+    "If NEEDS_FIX, return to Claude to fix only what is necessary",
+    "If PASS, consider the task complete"
+  ],
+  "critical_v26_changes": [
+    "Codex final messages are now status-aware: PASS does not send the user back to Claude for fixes.",
+    "Codex must update AUDIT_QUEUE, STATUS, NEXT_STEPS and LAST_RESULT after every audit.",
+    "A new .still/LAST_RESULT.md file stores the final audit state and next action.",
+    "The Handoff Guard now allows normal completion after a passing audit and only blocks if product files changed after the latest passing result without a new audit queue.",
+    "PASS_WITH_NOTES is treated as non-blocking; NEEDS_FIX returns the user to Claude."
+  ],
+  "critical_v27_changes": [
+    "Global installation closing message now uses ASCII-only text to avoid mojibake in Windows/Codex consoles.",
+    "Global installation now tells users to run: Still, configura este proyecto para Claude+Codex_Integration.",
+    "Project activation closing message is unchanged and still shows the normal Claude -> Codex -> Claude workflow.",
+    "No changes were made to the core assisted handoff, Codex audit, PASS/NEEDS_FIX logic, or handoff guard behavior."
+  ]
+}

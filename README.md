@@ -1,0 +1,183 @@
+# Claude_Codex_Integration v2.9 — Still
+
+**Claude_Codex_Integration** is a workflow for creating AI-assisted projects with less risk, more review, and better traceability.
+
+Its core idea is simple:
+
+```text
+Claude builds.
+Codex audits.
+The user decides.
+Still configures the project so the workflow works correctly.
+```
+
+## What problem does it solve?
+
+When a user asks one AI assistant to create a page, app, agent, automation, or system, that assistant can create quickly but also miss hidden issues: broken CTAs, mobile overflow, accessibility problems, fragile logic, incomplete flows, or weak implementation details.
+
+The risky pattern is:
+
+```text
+AI builds -> AI says "done" -> user assumes it is correct.
+```
+
+Claude_Codex_Integration changes that pattern into:
+
+```text
+Claude builds -> Codex audits -> Claude fixes if needed -> Codex validates -> task is closed.
+```
+
+This avoids building projects blindly with AI.
+
+## Main function
+
+Claude_Codex_Integration installs a coordination layer between Claude and Codex inside any project.
+
+After local configuration, Claude receives persistent project instructions through `CLAUDE.md`, Codex receives persistent project instructions through `AGENTS.md`, and both use `.still/` as the shared state area for audit queues, reports, status, locks, and final results.
+
+## How Still fits in
+
+**Still** is not the product name. Still is the activation command/phrase used after the global installation.
+
+After installing Claude_Codex_Integration globally, open any project and say:
+
+```text
+Still, configura este proyecto para Claude+Codex_Integration.
+```
+
+That configures the current project with the Claude + Codex workflow.
+
+## Why install it?
+
+Install Claude_Codex_Integration when you want a more professional AI development process:
+
+- Claude does not silently finish product changes without preparing a Codex audit.
+- Codex audits as an independent reviewer.
+- The user receives a clear summary of what is wrong, why it matters, and what to do next.
+- If Codex finds issues, Claude fixes only what is necessary.
+- If Codex returns `PASS`, the task is considered complete.
+- Every step leaves traceable files inside `.still/`.
+
+## Typical workflow
+
+### 1. Install globally once
+
+Open the extracted package folder and ask Claude/Codex:
+
+```text
+Instala Claude_Codex_Integration / Still globalmente desde esta carpeta. No uses Python.
+```
+
+Expected global closing message:
+
+```text
+Still quedo instalado globalmente.
+
+A partir de ahora, cada vez que abras un proyecto donde quieras usar Still:
+1. Abre ese proyecto en VS Code, Claude Code o Codex.
+2. Dile a Claude o Codex: Still, configura este proyecto para Claude+Codex_Integration.
+3. Cuando la configuracion local termine, veras la guia de uso del proyecto.
+```
+
+Windows fallback:
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File install-global.ps1
+```
+
+### 2. Configure any project
+
+Open any target project in VS Code, Claude Code, or Codex, then say:
+
+```text
+Still, configura este proyecto para Claude+Codex_Integration.
+```
+
+Expected project closing message:
+
+```text
+Still quedo listo.
+
+A partir de ahora:
+1. Usa Claude normalmente para construir.
+2. Claude dejara tareas de auditoria en .still/AUDIT_QUEUE.md.
+3. Abre Codex y dile: Revisa este proyecto.
+4. Codex dejara el diagnostico en .still/CODEX_REPORT.md y te mostrara un resumen claro en el chat.
+5. Vuelve a Claude para corregir si hace falta.
+```
+
+### 3. Build with Claude
+
+Example:
+
+```text
+Crea solo un archivo llamado demo.html con una landing muy simple para una tienda de alimento para perros.
+```
+
+Claude should build the requested file and prepare `.still/AUDIT_QUEUE.md`.
+
+### 4. Audit with Codex
+
+In Codex, say:
+
+```text
+Revisa este proyecto.
+```
+
+Codex should write the full report to `.still/CODEX_REPORT.md`, show a clear summary in chat, update `.still/LAST_RESULT.md`, and close with either:
+
+```text
+Estado: PASS
+Puedes considerar esta tarea finalizada.
+```
+
+or:
+
+```text
+Estado: NEEDS_FIX
+Vuelve a Claude y escribe: Revisa .still/CODEX_REPORT.md, corrige solo lo necesario y deja preparada una nueva auditoria para Codex.
+```
+
+## Installed project files
+
+```text
+CLAUDE.md
+AGENTS.md
+.still/
+.claude/settings.json
+.claude/skills/still-project/SKILL.md
+.codex/skills/still-project/SKILL.md
+.agents/skills/still-project/SKILL.md
+scripts/still-handoff-guard.ps1
+scripts/still-queue-audit.ps1
+scripts/check-still.ps1
+```
+
+## Verify a project installation
+
+Windows:
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File scripts/check-still.ps1
+```
+
+macOS/Linux:
+
+```bash
+bash scripts/check-still.sh
+```
+
+## Credits
+
+Created and directed by:
+
+**Ingeniero Informatico: STELMASZECK BORJAS**
+
+Project concept: Claude_Codex_Integration
+Activation command: Still
+
+See `docs/CREDITS.md` for full attribution.
+
+## License
+
+No open-source license has been selected yet. Until a license is added, all rights are reserved by the author. See `LICENSE_PENDING.md`.

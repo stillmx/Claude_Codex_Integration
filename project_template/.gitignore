@@ -1,0 +1,4 @@
+# Still temporary files
+.still/tmp/
+.still/cache/
+.still/*.local.md

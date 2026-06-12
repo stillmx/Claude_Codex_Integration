@@ -1,0 +1,15 @@
+{
+  "hooks": {
+    "Stop": [
+      {
+        "matcher": "",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "sh scripts/still-handoff-guard.sh"
+          }
+        ]
+      }
+    ]
+  }
+}

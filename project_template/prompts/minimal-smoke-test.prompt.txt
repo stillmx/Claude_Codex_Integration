@@ -1,0 +1,12 @@
+Crea solo un archivo llamado demo.html con una landing muy simple para una tienda de alimento para perros.
+
+Requisitos:
+- HTML, CSS y JavaScript en un solo archivo.
+- 2 productos.
+- Botón "Agregar al carrito".
+- Contador de productos en carrito.
+- No uses frameworks.
+- No instales dependencias.
+
+Importante:
+Según las reglas de Still, al finalizar debes dejar preparada la auditoría para Codex en .still/AUDIT_QUEUE.md, actualizar .still/STATUS.md y .still/NEXT_STEPS.md, y decirme exactamente qué debo escribir en Codex.

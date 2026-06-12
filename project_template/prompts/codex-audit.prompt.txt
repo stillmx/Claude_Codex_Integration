@@ -1,0 +1,15 @@
+Revisa este proyecto.
+
+Debes seguir AGENTS.md y Still Assisted Handoff:
+- Lee .still/AUDIT_QUEUE.md, .still/LOCKS.md, .still/STATUS.md y .still/NEXT_STEPS.md.
+- Audita en modo read-only.
+- No modifiques archivos de producto salvo autorización explícita.
+- Escribe el diagnóstico completo en .still/CODEX_REPORT.md.
+- Si puedes, actualiza .still/CODEX_USER_SUMMARY.md.
+- Si la cola está vacía pero hay archivos de producto, registra un Process issue.
+- Al terminar, muestra en el chat un resumen claro para el usuario con:
+  1. Estado.
+  2. Qué encontraste.
+  3. Por qué importa.
+  4. Qué debe hacer ahora.
+  5. Prompt exacto para volver a Claude.
