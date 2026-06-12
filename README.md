@@ -10,6 +10,11 @@ Codex audits.
 The user decides.
 Still configures the project so the workflow works correctly.
 ```
+## Latest Release
+
+Download the latest beta release:
+
+https://github.com/stillmx/Claude_Codex_Integration/releases
 
 ## What problem does it solve?
 
