@@ -43,7 +43,7 @@ Open a terminal inside the `Claude_Codex_Integration` folder and run:
 ```bash
 git init
 git add .
-git commit -m "Initial release: Claude_Codex_Integration v2.9"
+git commit -m "Initial release: Claude_Codex_Integration"
 git branch -M main
 git remote add origin https://github.com/YOUR_USER/Claude_Codex_Integration.git
 git push -u origin main
@@ -65,16 +65,59 @@ git remote add origin https://github.com/stillmx/Claude_Codex_Integration.git
 4. Choose repository name and visibility.
 5. Push.
 
-## Recommended first release
+## Publishing a release
 
-After pushing to GitHub:
+The release tag is **derived from `VERSION`**, never typed from memory.
+
+Rules:
+
+- The tag is `v` + the content of `VERSION`. Example: `VERSION` = `2.9.2-beta` gives the
+  tag `v2.9.2-beta`.
+- `VERSION` and `manifest.json` -> `version` must be identical before tagging. If they
+  differ, fix that first; it is a release defect.
+- Create the tag **only after** the final commit of the phase **and** a Codex audit that
+  returns `PASS`.
+- **Never reuse or move a published tag.** If the tag already exists, raise the version
+  instead. Two different contents must never share one version.
+- See [UPDATE.md](../UPDATE.md) for the full version contract.
+
+Check the version and whether the tag already exists:
+
+```bash
+cat VERSION
+grep -n '"version"' manifest.json
+git tag -l
+```
+
+Windows:
+
+```powershell
+$version = (Get-Content VERSION -Raw).Trim()
+$manifest = (Get-Content manifest.json -Raw | ConvertFrom-Json).version
+if ($version -ne $manifest) { throw "VERSION and manifest.json disagree: $version vs $manifest" }
+if (git tag -l "v$version") { throw "Tag v$version already exists. Raise the version." }
+git tag -a "v$version" -m "Claude_Codex_Integration v$version"
+```
+
+macOS/Linux:
+
+```bash
+version="$(tr -d '\r\n' < VERSION)"
+git rev-parse "v$version" >/dev/null 2>&1 && { echo "Tag v$version already exists. Raise the version."; exit 1; }
+git tag -a "v$version" -m "Claude_Codex_Integration v$version"
+```
+
+Then, on GitHub:
 
 1. Go to **Releases**.
 2. Click **Draft a new release**.
-3. Tag: `v2.9.0`.
-4. Title: `Claude_Codex_Integration v2.9.0`.
-5. Attach the ZIP if desired.
-6. Publish release.
+3. Tag: the `v<VERSION>` value computed above.
+4. Title: `Claude_Codex_Integration v<VERSION>`.
+5. Attach the package archive if you publish one, together with its SHA-256 checksum.
+6. Publish the release.
+
+Users who watch **Releases** on the repository are notified. Still never checks for
+updates by itself.
 
 ## Installation prompt for users
 

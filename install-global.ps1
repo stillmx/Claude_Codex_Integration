@@ -9,7 +9,7 @@ $PackageRoot = Split-Path -Parent $MyInvocation.MyCommand.Path
 $StillHome = Join-Path $HOME ".still\Claude_Codex_Integration"
 $Timestamp = Get-Date -Format "yyyyMMdd_HHmmss"
 $VersionFile = Join-Path $PackageRoot "VERSION"
-$Version = if (Test-Path $VersionFile) { (Get-Content $VersionFile -Raw).Trim() } else { "2.9.0" }
+$Version = if (Test-Path $VersionFile) { (Get-Content $VersionFile -Raw).Trim() } else { "unknown" }
 
 function Backup-And-Remove($Path) {
   if (Test-Path $Path) {
@@ -74,7 +74,7 @@ Copy-DirFresh (Join-Path $PackageRoot "global\codex\skills\still") (Join-Path $H
 
 Backup-And-Remove $StillHome
 New-Item -ItemType Directory -Force -Path $StillHome | Out-Null
-$Essentials = @("project_template", "global", "docs", "README.md", "QUICKSTART.md", "INSTALL_WITH_AI.md", "ARCHITECTURE.md", "manifest.json", "VERSION", "install-project.ps1", "install-project.bat", "install-project.sh", "verify-global.ps1", "verify-global.bat", "verify-global.sh")
+$Essentials = @("project_template", "global", "docs", "README.md", "QUICKSTART.md", "INSTALL_WITH_AI.md", "UPDATE.md", "CHANGELOG.md", "SECURITY.md", "ARCHITECTURE.md", "manifest.json", "VERSION", "install-project.ps1", "install-project.bat", "install-project.sh", "verify-global.ps1", "verify-global.bat", "verify-global.sh")
 foreach ($Item in $Essentials) {
   $Source = Join-Path $PackageRoot $Item
   if (Test-Path $Source) {

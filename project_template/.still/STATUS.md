@@ -1,7 +1,7 @@
 # STATUS
 
 Project status: READY_FOR_CLAUDE_BUILD
-Still version: 2.9.0
+Still version: see .still/INSTALLATION.json (unknown until the project installer writes it)
 Mode: Assisted Handoff + Handoff Guard
 Last builder: None
 Last auditor: None

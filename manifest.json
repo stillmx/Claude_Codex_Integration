@@ -1,9 +1,30 @@
 {
   "name": "Claude_Codex_Integration",
   "brand": "Still",
-  "version": "2.9.0",
+  "repository": "https://github.com/stillmx/Claude_Codex_Integration",
+  "version": "2.9.2-beta",
   "mode": "Assisted Handoff + Handoff Guard + User-Visible Codex Audit Summary + Strict Setup/Audit Separation + Status-Aware Audit Completion + Clean Global Setup Message",
   "description": "Global + project-level coordination layer for Claude and Codex. Global installation makes Still recognizable; project activation installs the project protocol. Claude builds, Codex audits, and Still enforces assisted handoff without Auto Audit.",
+  "update_contract": {
+    "canonical_version_sources": [
+      "VERSION",
+      "manifest.json#version"
+    ],
+    "release_tag_format": "v<version>",
+    "release_tag_created_after_final_commit_and_audit_pass": true,
+    "release_tags_are_never_reused": true,
+    "project_installation_marker": ".still/INSTALLATION.json",
+    "marker_schema_version": 1,
+    "auto_update": false,
+    "remote_code_execution": false,
+    "requires_human_confirmation": true,
+    "checksum_policy": {
+      "automated_updater": "required",
+      "on_missing_or_invalid_checksum": "block",
+      "manual_local_install": "out_of_scope_verify_manually"
+    },
+    "docs": "UPDATE.md"
+  },
   "requires_python": false,
   "default_workflow": [
     "Install Still globally once",

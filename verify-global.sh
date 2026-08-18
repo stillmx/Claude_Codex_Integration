@@ -21,6 +21,7 @@ check_path "Project template" "$STILL_HOME/project_template"
 version="unknown"
 [[ -f "$STILL_HOME/VERSION" ]] && version="$(tr -d '\r\n' < "$STILL_HOME/VERSION")"
 echo "Installed version: $version"
+echo "Update checks are manual. See UPDATE.md in this folder or on GitHub."
 if [[ "$missing" == "1" ]]; then
   echo "Result: NOT READY"
   exit 1

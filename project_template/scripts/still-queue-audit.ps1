@@ -7,6 +7,21 @@ $ProjectRoot = (Get-Location).Path
 $StillDir = Join-Path $ProjectRoot ".still"
 if (-not (Test-Path $StillDir)) { New-Item -ItemType Directory -Path $StillDir | Out-Null }
 $Now = Get-Date -Format "yyyy-MM-dd HH:mm"
+# Installed version for STATUS.md, read with a real JSON parser. Never hardcoded, never
+# guessed. Kept in parity with scripts/still-queue-audit.sh.
+$StillVersion = "unknown"
+$InstallationMarker = Join-Path $StillDir "INSTALLATION.json"
+if (Test-Path $InstallationMarker) {
+  try {
+    $Marker = Get-Content $InstallationMarker -Raw -ErrorAction Stop | ConvertFrom-Json -ErrorAction Stop
+    $MarkerVersion = $Marker.installed_version
+    if ($MarkerVersion -is [string] -and $MarkerVersion.Trim().Length -gt 0) {
+      $StillVersion = $MarkerVersion.Trim()
+    }
+  } catch {
+    $StillVersion = "unknown"
+  }
+}
 $fileList = @()
 if ($Files.Trim().Length -gt 0) {
   $fileList = $Files -split ',' | ForEach-Object { $_.Trim() } | Where-Object { $_ }
@@ -62,7 +77,7 @@ $status = @"
 # STATUS
 
 Project status: IMPLEMENTED_PENDING_CODEX_AUDIT
-Still version: 2.9.0
+Still version: $StillVersion
 Last builder: Claude
 Last changed files:
 $filesMd

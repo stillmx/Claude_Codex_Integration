@@ -1,5 +1,5 @@
 <!-- STILL_GLOBAL_INSTRUCTIONS_START -->
-# Still Global Instructions for Codex v2.9
+# Still Global Instructions for Codex
 
 Still has three different intents. Detect the intent first and do not mix them.
 
@@ -11,7 +11,7 @@ After global installation, close only with this message:
 
 ```text
 Still quedo instalado globalmente.
-Version instalada: Claude_Codex_Integration v2.9.
+Version instalada: <version detectada o unknown>
 
 IMPORTANTE: si Claude Code o Codex ya estaban abiertos, cierra y vuelve a abrir la sesion para que lean la version nueva.
 
@@ -22,6 +22,19 @@ A partir de ahora, cada vez que abras un proyecto donde quieras usar Still:
 ```
 
 Do not show the project workflow message after global installation.
+
+Version reporting rule for the closing message:
+
+- Read the installed version from `~/.still/Claude_Codex_Integration/VERSION`, or from the
+  `Installer version:` line printed by the installer, or by running `verify-global.ps1` /
+  `verify-global.sh`.
+- Print that exact value in place of `<version detectada o unknown>`.
+- If the version cannot be read, print `unknown`.
+- Never print a fixed or remembered version number. The canonical sources are `VERSION` and
+  `manifest.json` -> `version` in the package.
+- Inside a project, the installed version is `installed_version` in `.still/INSTALLATION.json`,
+  reported by `scripts/check-still.ps1` / `scripts/check-still.sh`. If that file is missing or
+  unreadable, the answer is `unknown`, never a guess.
 
 ## 2. Project activation
 

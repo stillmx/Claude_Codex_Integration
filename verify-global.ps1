@@ -17,6 +17,7 @@ foreach ($Check in $Checks) {
 $VersionPath = Join-Path $StillHome "VERSION"
 $Version = if (Test-Path $VersionPath) { (Get-Content $VersionPath -Raw).Trim() } else { "unknown" }
 Write-Host "Installed version: $Version"
+Write-Host "Update checks are manual. See UPDATE.md in this folder or on GitHub."
 if ($Missing.Count -gt 0) {
   Write-Host "Result: NOT READY"
   exit 1

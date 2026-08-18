@@ -1,0 +1,22 @@
+# Line ending policy for Claude_Codex_Integration.
+#
+# The repository stores every text file with LF. These rules make the checkout
+# deterministic instead of depending on each machine's core.autocrlf setting.
+
+# Default: let git detect text files and store them with LF.
+* text=auto
+
+# Shell scripts MUST be checked out with LF, including on Windows. They are
+# executed by bash/sh on macOS and Linux, where a CR at the end of the shebang
+# or of any line breaks execution.
+*.sh text eol=lf
+
+# Data and documentation stay LF everywhere.
+*.json text eol=lf
+*.md text eol=lf
+*.txt text eol=lf
+VERSION text eol=lf
+
+# Windows-only launchers and PowerShell scripts are checked out with CRLF.
+*.bat text eol=crlf
+*.ps1 text eol=crlf
