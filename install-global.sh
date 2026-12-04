@@ -5,7 +5,7 @@ STILL_HOME="$HOME/.still/Claude_Codex_Integration"
 TIMESTAMP="$(date +%Y%m%d_%H%M%S)"
 SKIP_GLOBAL_INSTRUCTIONS="0"
 NO_BACKUP="0"
-VERSION="2.9.0"
+VERSION="unknown"
 [[ -f "$SCRIPT_ROOT/VERSION" ]] && VERSION="$(tr -d '\r\n' < "$SCRIPT_ROOT/VERSION")"
 
 while [[ $# -gt 0 ]]; do
@@ -78,7 +78,7 @@ copy_dir_fresh "$SCRIPT_ROOT/global/codex/skills/still" "$HOME/.codex/skills/sti
 
 backup_and_remove "$STILL_HOME"
 mkdir -p "$STILL_HOME"
-for item in project_template global docs README.md QUICKSTART.md INSTALL_WITH_AI.md ARCHITECTURE.md manifest.json VERSION install-project.ps1 install-project.bat install-project.sh verify-global.ps1 verify-global.bat verify-global.sh; do
+for item in project_template global docs README.md QUICKSTART.md INSTALL_WITH_AI.md UPDATE.md CHANGELOG.md SECURITY.md ARCHITECTURE.md manifest.json VERSION install-project.ps1 install-project.bat install-project.sh verify-global.ps1 verify-global.bat verify-global.sh; do
   [[ -e "$SCRIPT_ROOT/$item" ]] && cp -R "$SCRIPT_ROOT/$item" "$STILL_HOME/$item"
 done
 chmod +x "$STILL_HOME/install-project.sh" "$STILL_HOME/verify-global.sh" 2>/dev/null || true

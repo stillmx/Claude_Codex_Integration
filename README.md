@@ -18,6 +18,16 @@ Download the latest beta release:
 
 https://github.com/stillmx/Claude_Codex_Integration/releases
 
+The canonical version of this package is the string in `VERSION`, which must always match
+`manifest.json` -> `version`. Releases are tagged as `v<version>`.
+
+To be notified about new versions, open the repository on GitHub and choose
+**Watch -> Custom -> Releases**. Still never updates itself and never checks for updates
+in the background.
+
+See [UPDATE.md](UPDATE.md) for the full version and update contract, including how to check
+your installed version, how to update safely, and how to roll back.
+
 ## Demo
 
 See the full demo:
@@ -209,6 +219,7 @@ Vuelve a Claude y escribe: Revisa .still/CODEX_REPORT.md, corrige solo lo necesa
 CLAUDE.md
 AGENTS.md
 .still/
+.still/INSTALLATION.json
 .claude/settings.json
 .claude/skills/still-project/SKILL.md
 .codex/skills/still-project/SKILL.md
@@ -217,6 +228,23 @@ scripts/still-handoff-guard.ps1
 scripts/still-queue-audit.ps1
 scripts/check-still.ps1
 ```
+
+## Updating
+
+Read [UPDATE.md](UPDATE.md) before updating anything.
+
+Two rules matter most:
+
+- The global installation and each project installation are updated **separately**.
+  Updating globally does not update projects.
+- `install-project.ps1` / `install-project.sh` are **installers, not updaters**. They copy
+  whole directories and overwrite same-named files, so running them on a live project can
+  discard audit state in `.still/` and local customizations in `.claude/settings.json` and
+  `scripts/`. A safe `update-project` script is planned for a future phase.
+
+A project records what Still installed in `.still/INSTALLATION.json`. `scripts/check-still.ps1`
+reads the installed version from that file and reports `unknown` when it cannot verify it.
+Projects installed before this marker existed keep working and simply report `unknown`.
 
 ## Verify a project installation
 

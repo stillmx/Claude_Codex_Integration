@@ -30,7 +30,27 @@ if ($settings -notmatch "still-handoff-guard") {
   exit 1
 }
 Write-Host "Still check: READY"
-Write-Host "Version: 2.9.0"
+# Read installed_version from the marker with a real JSON parser. Any failure (missing,
+# unreadable, invalid JSON, missing or empty field) reports "unknown", never a guess.
+# Kept in parity with scripts/check-still.sh.
+$InstalledVersion = "unknown"
+$VersionSource = "not verifiable (missing .still/INSTALLATION.json)"
+$InstallationMarker = ".still/INSTALLATION.json"
+if (Test-Path $InstallationMarker) {
+  $VersionSource = "not verifiable (.still/INSTALLATION.json is invalid JSON or has no installed_version)"
+  try {
+    $Marker = Get-Content $InstallationMarker -Raw -ErrorAction Stop | ConvertFrom-Json -ErrorAction Stop
+    $MarkerVersion = $Marker.installed_version
+    if ($MarkerVersion -is [string] -and $MarkerVersion.Trim().Length -gt 0) {
+      $InstalledVersion = $MarkerVersion.Trim()
+      $VersionSource = ".still/INSTALLATION.json (parsed with ConvertFrom-Json)"
+    }
+  } catch {
+    $VersionSource = "not verifiable (.still/INSTALLATION.json is unreadable or invalid JSON)"
+  }
+}
+Write-Host "Version: $InstalledVersion"
+Write-Host "Version source: $VersionSource"
 Write-Host "Mode: Assisted Handoff + Handoff Guard"
 Write-Host "Claude can build. If Claude forgets the audit queue, the Stop hook should block completion."
 Write-Host "Codex can audit through .still/AUDIT_QUEUE.md and .still/CODEX_REPORT.md."

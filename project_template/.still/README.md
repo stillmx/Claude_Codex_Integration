@@ -10,6 +10,9 @@ Important files:
 - `LAST_RESULT.md`: latest Codex audit result and next action.
 - `STATUS.md`: current collaboration state.
 - `LOCKS.md`: file ownership and safety locks.
+- `INSTALLATION.json`: canonical record of the Still version installed in this project and of
+  the files Still manages. Written by the project installer, read by `scripts/check-still`.
+  See `UPDATE.md` in the Claude_Codex_Integration package.
 
 v2.9 rule:
 

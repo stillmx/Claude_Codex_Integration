@@ -1,0 +1,50 @@
+{
+  "marker_schema_version": 1,
+  "installed_version": "2.9.2-beta",
+  "installed_at": "2026-08-18T10:15:00-04:00",
+  "source_repo": "https://github.com/stillmx/Claude_Codex_Integration",
+  "source_tag": "unknown",
+  "installer_version": "2.9.2-beta",
+  "installer": "install-project.ps1",
+  "managed_files": [
+    ".claude/settings.json",
+    ".claude/skills/still-project/SKILL.md",
+    ".codex/skills/still-project/SKILL.md",
+    ".still/README.md",
+    "docs/still/SAFETY_POLICY.md",
+    "prompts/codex-audit.prompt.txt",
+    "scripts/check-still.ps1",
+    "scripts/still-handoff-guard.ps1",
+    "scripts/still-queue-audit.ps1"
+  ],
+  "managed_blocks": [
+    {
+      "file": "CLAUDE.md",
+      "start_marker": "<!-- STILL_PROJECT_INSTRUCTIONS_START -->",
+      "end_marker": "<!-- STILL_PROJECT_INSTRUCTIONS_END -->"
+    },
+    {
+      "file": "AGENTS.md",
+      "start_marker": "<!-- STILL_PROJECT_INSTRUCTIONS_START -->",
+      "end_marker": "<!-- STILL_PROJECT_INSTRUCTIONS_END -->"
+    }
+  ],
+  "live_state_files": [
+    ".still/AUDIT_QUEUE.md",
+    ".still/CLAUDE_REPORT.md",
+    ".still/CODEX_REPORT.md",
+    ".still/CODEX_USER_SUMMARY.md",
+    ".still/DECISIONS.md",
+    ".still/LAST_RESULT.md",
+    ".still/LOCKS.md",
+    ".still/NEXT_STEPS.md",
+    ".still/PROJECT_PROFILE.md",
+    ".still/STATUS.md",
+    ".still/TASKS.md",
+    ".still/VALIDATION_COMMANDS.md"
+  ],
+  "user_modified_files": [],
+  "managed_file_hashes": null,
+  "last_check_at": null,
+  "last_update_check_result": "never_checked"
+}

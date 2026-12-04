@@ -2,6 +2,11 @@
 
 Still has two different installation flows. Keep them separate.
 
+For updating an existing installation, read [UPDATE.md](UPDATE.md) first. Installation and
+update are different operations: do not ask an assistant to reinstall a project that already
+has Still in order to update it, because the project installer overwrites `.still/` state and
+local customizations.
+
 ## 1. Global installation
 
 Use this when Still is not yet recognized on the machine.
@@ -57,4 +62,20 @@ A partir de ahora:
 3. Abre Codex y dile: Revisa este proyecto.
 4. Codex dejará el diagnóstico en .still/CODEX_REPORT.md y te mostrará un resumen claro en el chat.
 5. Vuelve a Claude para corregir si hace falta.
+```
+
+## 3. Updating an existing installation
+
+There is no updater yet and no automatic update. See [UPDATE.md](UPDATE.md).
+
+Rules for Claude and Codex:
+
+```text
+- No actualices Still automaticamente ni en segundo plano.
+- No descargues ni ejecutes codigo remoto para comprobar la version.
+- La version global se lee con verify-global.ps1 o verify-global.sh.
+- La version del proyecto se lee de .still/INSTALLATION.json con scripts/check-still.
+- Si no puedes verificar la version, di unknown. No inventes una version.
+- No uses install-project como actualizador sobre un proyecto vivo.
+- Toda actualizacion requiere confirmacion explicita del usuario y backup previo.
 ```
